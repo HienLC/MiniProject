@@ -1,0 +1,79 @@
+.student-page {
+    width: 100%;
+}
+
+.table-topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    color: #667085;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #eaecf0;
+    border-radius: 12px;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.student-table th,
+.student-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eaecf0;
+    text-align: left;
+}
+
+.student-table thead {
+    background: #f8faff;
+}
+
+.action-group {
+    display: flex;
+    gap: 8px;
+}
+
+.table-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.table-btn--edit {
+    background: #eef2fb;
+    color: #31457a;
+}
+
+.table-btn--delete {
+    background: #ffeaea;
+    color: #b42318;
+}
+
+.empty-row {
+    text-align: center !important;
+    color: #667085;
+}
+
+.pagination {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination button {
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
