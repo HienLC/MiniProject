@@ -17,6 +17,17 @@ export const getUser = () => {
     return raw ? JSON.parse(raw) : null;
 };
 
+export const updateStoredUser = (partialUser) => {
+    const currentUser = getUser() || {};
+    const nextUser = {
+        ...currentUser,
+        ...partialUser,
+    };
+
+    saveUser(nextUser);
+    return nextUser;
+};
+
 export const clearAuth = () => {
     localStorage.removeItem(STORAGE_TOKEN_KEY);
     localStorage.removeItem(STORAGE_USER_KEY);

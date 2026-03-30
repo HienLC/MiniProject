@@ -93,3 +93,7 @@
         grid-column: auto;
     }
 }
+
+.form-grid--single {
+    grid-template-columns: 1fr;
+}

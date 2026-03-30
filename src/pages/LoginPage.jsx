@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getMyInfoApi, loginApi } from '../services/authService';
-import { saveToken, saveUser } from '../utils/storage';
+import { getToken, saveToken, saveUser } from '../utils/storage';
 
 function LoginPage() {
     const navigate = useNavigate();
@@ -13,6 +13,12 @@ function LoginPage() {
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+
+    useEffect(() => {
+        if (getToken()) {
+            navigate('/students', { replace: true });
+        }
+    }, [navigate]);
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -50,7 +56,7 @@ function LoginPage() {
                 saveUser({ email: formData.email });
             }
 
-            navigate('/students');
+            navigate('/students', { replace: true });
         } catch (err) {
             const message =
                 err?.response?.data?.message ||
@@ -66,6 +72,7 @@ function LoginPage() {
         <div className="login-page">
             <div className="login-card">
                 <h1 className="login-card__title">Đăng nhập</h1>
+                <p className="login-card__subtitle">Sử dụng tài khoản của bạn để truy cập hệ thống.</p>
 
                 <form className="login-form" onSubmit={handleSubmit}>
                     <div className="form-group">

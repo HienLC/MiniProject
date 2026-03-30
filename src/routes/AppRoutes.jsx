@@ -6,6 +6,8 @@ import StudentPage from '../pages/StudentPage';
 import TeacherPage from '../pages/TeacherPage';
 import SubjectPage from '../pages/SubjectPage';
 import ChapterPage from '../pages/ChapterPage';
+import ProfilePage from '../pages/ProfilePage';
+import ChangePasswordPage from '../pages/ChangePasswordPage';
 
 function AppRoutes() {
     return (
@@ -26,6 +28,8 @@ function AppRoutes() {
                     <Route path="teachers" element={<TeacherPage />} />
                     <Route path="subjects" element={<SubjectPage />} />
                     <Route path="chapters" element={<ChapterPage />} />
+                    <Route path="profile" element={<ProfilePage />} />
+                    <Route path="change-password" element={<ChangePasswordPage />} />
                 </Route>
 
                 <Route path="*" element={<Navigate to="/login" replace />} />
